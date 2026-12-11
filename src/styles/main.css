@@ -72,7 +72,7 @@ h1, h2, h3, p { margin: 0; }
   box-shadow: 0 0 0 30px #ad84d70d, 0 0 0 62px #ad84d709, 0 0 0 96px #ad84d706;
 }
 .overview-art span { display: grid; place-items: center; width: 112px; height: 112px; border: 1px solid #7d6495; border-radius: 30px; rotate: -11deg; background: #4b385e; color: #d0b1fa; }
-.overview-art .check { width: 31px; height: 54px; border-width: 6px; margin-top: -12px; }
+.overview-art .check { width: 31px; height: 54px; border-width: 0 6px 6px 0; margin-top: -12px; }
 
 .workspace { margin-top: 40px; }
 .workspace-heading, .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -133,6 +133,7 @@ h1, h2, h3, p { margin: 0; }
 
 dialog { width: min(calc(100% - 2rem), 32rem); max-height: calc(100dvh - 2rem); overflow: auto; padding: 1.5rem; color: var(--text); background: var(--surface); border: 1px solid #544560; border-radius: var(--radius); box-shadow: 0 20px 70px #08060bc9; }
 dialog::backdrop { background: #100d16b8; }
+html:has(dialog[open]) { overflow: hidden; }
 #delete-dialog { max-width: 26rem; }
 .dialog-header { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: 1rem; }
 .dialog-header h2 { font-size: 1.4rem; letter-spacing: -.025em; }
