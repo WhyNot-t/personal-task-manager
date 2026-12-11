@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141217">
+  <meta name="description" content="Фокус — личный планировщик задач с приоритетами и поиском.">
+  <title>Фокус · Мои задачи</title>
+  <link rel="stylesheet" href="./src/styles/main.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i class="icon check"></i></span>Фокус</div>
+      <span class="storage-label"><i class="icon device" aria-hidden="true"></i>На этом устройстве</span>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="overview" aria-labelledby="page-title">
+      <div class="overview-content">
+        <h1 id="page-title">Мои задачи</h1>
+        <p id="progress-label">Выполнено 0 из 0</p>
+        <progress id="task-progress" aria-labelledby="progress-label" value="0" max="1"></progress>
+      </div>
+      <div class="overview-art" aria-hidden="true"><span><i class="icon check"></i></span></div>
+    </section>
+
+    <section class="workspace" aria-labelledby="list-title">
+      <div class="workspace-heading">
+        <h2 id="list-title">Список задач</h2>
+        <button id="new-task" class="button primary" type="button" data-action="create"><i class="icon plus" aria-hidden="true"></i>Новая задача</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Фильтр по статусу">
+          <button type="button" data-filter="all" aria-pressed="true">Все <span>0</span></button>
+          <button type="button" data-filter="active" aria-pressed="false">Активные <span>0</span></button>
+          <button type="button" data-filter="completed" aria-pressed="false">Выполненные <span>0</span></button>
+        </div>
+        <label class="search">
+          <i class="icon magnifier" aria-hidden="true"></i>
+          <span class="sr-only">Поиск по названию</span>
+          <input id="search" type="search" placeholder="Поиск по названию" autocomplete="off">
+        </label>
+      </div>
+
+      <p class="notice" id="storage-error" role="alert" hidden></p>
+      <p class="sr-only" id="status" role="status" aria-atomic="true"></p>
+      <p class="sr-only" id="results" role="status" aria-atomic="true"></p>
+
+      <ul class="task-list" id="task-list" aria-label="Задачи" hidden></ul>
+      <div class="empty" id="empty" hidden>
+        <span class="empty-icon" aria-hidden="true"><i class="icon clipboard"></i></span>
+        <h3 id="empty-title"></h3>
+        <p id="empty-description"></p>
+        <button type="button" class="button secondary" id="empty-action" hidden></button>
+      </div>
+      <noscript><p class="notice">Включите JavaScript, чтобы управлять задачами.</p></noscript>
+    </section>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="task-form" novalidate>
+      <header class="dialog-header">
+        <h2 id="editor-title">Новая задача</h2>
+        <button class="icon-button" type="button" data-action="close-editor" aria-label="Закрыть форму"><i class="icon cross" aria-hidden="true"></i></button>
+      </header>
+      <p class="sr-only" id="form-hint">Все поля обязательны.</p>
+      <div class="field">
+        <label for="task-title">Название</label>
+        <input id="task-title" name="title" placeholder="Что нужно сделать?" required maxlength="120" aria-describedby="title-error" autofocus>
+        <p id="title-error" class="field-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="task-description">Описание</label>
+        <textarea id="task-description" name="description" rows="4" placeholder="Добавьте детали задачи" required maxlength="1000" aria-describedby="description-error"></textarea>
+        <p id="description-error" class="field-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="task-priority">Приоритет</label>
+        <select id="task-priority" name="priority" required aria-describedby="priority-error">
+          <option value="" disabled selected>Выберите приоритет</option>
+          <option value="low">Низкий</option>
+          <option value="medium">Средний</option>
+          <option value="high">Высокий</option>
+        </select>
+        <p id="priority-error" class="field-error" hidden></p>
+      </div>
+      <p class="notice" id="editor-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="button secondary" data-action="close-editor">Отмена</button>
+        <button type="submit" class="button primary" id="save-task">Создать задачу</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <header class="dialog-header"><h2 id="delete-title">Удалить задачу?</h2></header>
+    <p id="delete-description"></p>
+    <p class="notice" id="delete-error" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" class="button secondary" data-action="close-delete" autofocus>Отмена</button>
+      <button type="button" class="button danger" data-action="confirm-delete">Удалить</button>
+    </div>
+  </dialog>
+
+  <template id="task-template">
+    <li class="task">
+      <button class="complete-toggle" type="button" data-action="toggle"><i class="icon check" aria-hidden="true"></i></button>
+      <div class="task-content">
+        <div class="task-heading"><h3></h3><span class="priority"></span></div>
+        <p></p>
+      </div>
+      <div class="task-actions">
+        <button class="icon-button" type="button" data-action="edit" title="Редактировать"><i class="icon pencil" aria-hidden="true"></i></button>
+        <button class="icon-button delete-button" type="button" data-action="delete" title="Удалить"><i class="icon trash" aria-hidden="true"></i></button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>
